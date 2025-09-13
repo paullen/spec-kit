@@ -825,6 +825,9 @@ def init(
             if not check_tool("gemini", "Install from: https://github.com/google-gemini/gemini-cli"):
                 console.print("[red]Error:[/red] Gemini CLI is required for Gemini projects")
                 agent_tool_missing = True
+        elif selected_ai == "cursor":
+            # Best-effort check for Cursor agent; it's optional since Cursor integrates with IDE
+            _ = check_tool("cursor-agent", "Install from: https://cursor.sh/cli")
 
         if agent_tool_missing:
             console.print("\n[red]Required AI tool is missing![/red]")
@@ -950,6 +953,10 @@ def init(
         steps_lines.append("   - See GEMINI.md for all available commands")
     elif selected_ai == "copilot":
         steps_lines.append(f"{step_num}. Open in Visual Studio Code and use [bold cyan]/specify[/], [bold cyan]/plan[/], [bold cyan]/tasks[/] commands with GitHub Copilot")
+    elif selected_ai == "cursor":
+        steps_lines.append(f"{step_num}. Open in Cursor and use /specify, /plan, and /tasks commands")
+        steps_lines.append("   - Type / in any file to see available commands")
+        steps_lines.append("   - Project rules are in .cursor/rules/spec-kit.md")
 
     # Removed script variant step (scripts are transparent to users)
     step_num += 1
@@ -986,7 +993,7 @@ def check():
     code_ok = check_tool_for_tracker("code", "https://code.visualstudio.com/", tracker)
     if not code_ok:
         code_ok = check_tool_for_tracker("code-insiders", "https://code.visualstudio.com/insiders/", tracker)
-    cursor_ok = check_tool_for_tracker("cursor-agent", "https://cursor.sh/", tracker)
+    cursor_ok = check_tool_for_tracker("cursor-agent", "https://cursor.sh/cli", tracker)
     
     # Render the final tree
     console.print(tracker.render())
